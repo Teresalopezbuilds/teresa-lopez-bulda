@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,51 +33,107 @@ section{padding:86px 0}.section-head{max-width:690px;margin-bottom:38px}.section
 </div></div></section>
 <section class="about" id="about"><div class="wrap about-grid"><div class="about-photo" role="img" aria-label="Modern architecture"></div><div><div class="eyebrow">About the business</div><h2>Clear communication. Practical solutions.</h2><p>Teresa Lopez Bulda works across custom building materials and real estate, helping clients move from an idea to a clearer next step. Every project starts by understanding your needs, timeline, and priorities.</p><p>Use this website to explore the areas of service and send an inquiry. More business details can be added as you finalize your profile.</p><div class="points"><div class="point">Project-focused support</div><div class="point">Tailored material options</div><div class="point">Property conversations</div><div class="point">Responsive communication</div></div></div></div></section>
 <section class="cta"><div class="wrap"><div class="eyebrow">Have a project in mind?</div><h2>Let's talk about what's next.</h2><p>Tell us what you're building, what kind of materials you need, or what you're looking for in real estate.</p><a class="btn gold" href="#contact">Start a conversation</a></div></section>
-
 <section class="contact" id="contact">
-  <div class="wrap contact-grid">
-    <div>
-      <div class="eyebrow">Contact</div>
-      <h2>Tell us what you have in mind.</h2>
-      <p>Send a short message about your project or property interests. Add your preferred contact details and Teresa can follow up.</p>
-      <p>
-        <strong>Teresa Lopez Bulda</strong><br>
-        Custom Building Materials & Real Estate<br>
-        <a href="tel:+17793867437">(779) 386-7437</a><br>
-        <a href="mailto:teresalopezbuilds@proton.me">teresalopezbuilds@proton.me</a><br>
-        Illinois, USA
-      </p>
-    </div>
-
-    <form action="https://formspree.io/f/xjyrzdqq" method="POST">
-      <div class="field">
-        <label for="cname">Your name</label>
-        <input id="cname" name="name" required placeholder="Name">
-      </div>
-
-      <div class="field">
-        <label for="cemail">Email address</label>
-        <input id="cemail" name="email" type="email" required placeholder="you@example.com">
-      </div>
-
-      <div class="field">
-        <label for="topic">How can we help?</label>
-        <textarea id="topic" name="message" required placeholder="Tell us about your building material needs or real estate interests..."></textarea>
-      </div>
-
-      <input type="hidden" name="_subject" value="New Website Inquiry">
-
-      <button class="btn primary" type="submit">Send inquiry</button>
-    </form>
-  </div>
+<div class="wrap contact-grid">
+<div><div class="eyebrow">Contact</div><h2>Tell us what you have in mind.</h2><p>Send a short message about your project or property interests. Add your preferred contact details and Teresa can follow up.</p><p><strong>Teresa Lopez Bulda</strong><br>Custom Building Materials & Real Estate<br><a href="tel:+17793867437">(779) 386-7437</a><br><a href="mailto:teresalopezbuilds@proton.me">teresalopezbuilds@proton.me</a><br>Illinois, USA</p></div>
+<form action="https://formspree.io/f/xjyrzdqq" method="POST">
+<div class="field"><label for="cname">Your name</label><input id="cname" name="name" required placeholder="Name"></div>
+<div class="field"><label for="cemail">Email address</label><input id="cemail" name="email" type="email" required placeholder="you@example.com"></div>
+<div class="field"><label for="topic">How can we help?</label><textarea id="topic" name="message" required placeholder="Tell us about your building material needs or real estate interests..."></textarea></div>
+<input type="hidden" name="_subject" value="New Website Inquiry">
+<button class="btn primary" type="submit">Send inquiry</button>
+</form>
+</div>
 </section>
-
 <footer><div class="wrap foot"><div>© <span id="year"></span> Teresa Lopez Bulda. All rights reserved.</div><div>Illinois, USA · <a href="tel:+17793867437">(779) 386-7437</a> · <a href="mailto:teresalopezbuilds@proton.me">Email Teresa</a></div></div></footer>
-<div class="modal-backdrop" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()" aria-label="Close">×</button><h2 id="modalTitle">Welcome back</h2><p id="modalSub">Log in to your account.</p><form id="accountForm" onsubmit="accountSubmit(event)"><div class="field" id="nameField" style="display:none"><label for="accountName">Full name</label><input id="accountName" autocomplete="name" placeholder="Your name"></div><div class="field"><label for="accountEmail">Email address</label><input id="accountEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div><div class="field"><label for="accountPassword">Password</label><input id="accountPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></div><button class="btn primary" id="accountButton" type="submit">Log in</button><div class="notice" id="accountNotice"></div></form><p class="form-note" style="margin-top:15px">Demo only: account details are stored in this browser and are not secure. Connect a real authentication service before collecting customer accounts.</p></div></div>
+<div class="modal-backdrop" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()" aria-label="Close">×</button><h2 id="modalTitle">Welcome back</h2><p id="modalSub">Log in to your account.</p><form id="accountForm" onsubmit="accountSubmit(event)"><div class="field" id="nameField" style="display:none"><label for="accountName">Full name</label><input id="accountName" autocomplete="name" placeholder="Your name"></div><div class="field"><label for="accountEmail">Email address</label><input id="accountEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div><div class="field"><label for="accountPassword">Password</label><input id="accountPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></div><button class="btn primary" id="accountButton" type="submit">Log in</button><div class="notice" id="accountNotice"></div></form><p class="form-note" style="margin-top:15px">Your account is securely managed through our authentication service.</p></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-let mode='login';document.getElementById('year').textContent=new Date().getFullYear();
-function openModal(next){mode=next;document.getElementById('modal').classList.add('show');document.getElementById('modalTitle').textContent=mode==='login'?'Welcome back':'Create your account';document.getElementById('modalSub').textContent=mode==='login'?'Log in to your account.':'Register to get started.';document.getElementById('nameField').style.display=mode==='register'?'grid':'none';document.getElementById('accountName').required=mode==='register';document.getElementById('accountPassword').autocomplete=mode==='login'?'current-password':'new-password';document.getElementById('accountButton').textContent=mode==='login'?'Log in':'Create account';document.getElementById('accountNotice').classList.remove('show');}
-function closeModal(){document.getElementById('modal').classList.remove('show')}
-function accountSubmit(e){e.preventDefault();let email=document.getElementById('accountEmail').value.trim().toLowerCase(),pass=document.getElementById('accountPassword').value,notice=document.getElementById('accountNotice');let users=JSON.parse(localStorage.getItem('tlb_demo_users')||'{}');if(mode==='register'){if(users[email]){notice.textContent='An account with this email already exists.'}else{users[email]={name:document.getElementById('accountName').value.trim(),password:pass};localStorage.setItem('tlb_demo_users',JSON.stringify(users));notice.textContent='Demo account created. You can now log in.'}}else{notice.textContent=users[email]&&users[email].password===pass?'You are logged in for this demo.':'Email or password not recognized. Create an account first.'}notice.classList.add('show')}
+const supabaseClient = window.supabase.createClient(
+  'https://hacgalrewhbfansmcfhz.supabase.co',
+  'sb_publishable__hlPhQdGyAqruR-hJgC79w_fjVHQmx5'
+);
+
+let mode = 'login';
+document.getElementById('year').textContent = new Date().getFullYear();
+
+function openModal(next) {
+  mode = next;
+  document.getElementById('modal').classList.add('show');
+  document.getElementById('modalTitle').textContent =
+    mode === 'login' ? 'Welcome back' : 'Create your account';
+  document.getElementById('modalSub').textContent =
+    mode === 'login' ? 'Log in to your account.' : 'Register to get started.';
+  document.getElementById('nameField').style.display =
+    mode === 'register' ? 'grid' : 'none';
+  document.getElementById('accountName').required = mode === 'register';
+  document.getElementById('accountPassword').autocomplete =
+    mode === 'login' ? 'current-password' : 'new-password';
+  document.getElementById('accountButton').textContent =
+    mode === 'login' ? 'Log in' : 'Create account';
+
+  const notice = document.getElementById('accountNotice');
+  notice.textContent = '';
+  notice.classList.remove('show');
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('show');
+}
+
+async function accountSubmit(e) {
+  e.preventDefault();
+
+  const email = document.getElementById('accountEmail').value.trim();
+  const password = document.getElementById('accountPassword').value;
+  const name = document.getElementById('accountName').value.trim();
+  const notice = document.getElementById('accountNotice');
+  const button = document.getElementById('accountButton');
+
+  button.disabled = true;
+  button.textContent = 'Please wait...';
+  notice.classList.remove('show');
+
+  try {
+    if (mode === 'register') {
+      const { error } = await supabaseClient.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+          data: { full_name: name },
+          emailRedirectTo: window.location.origin
+        }
+      });
+
+      if (error) throw error;
+
+      notice.textContent =
+        'Account created! Please check your email and click the confirmation link before logging in.';
+    } else {
+      const { error } = await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
+
+      if (error) throw error;
+
+      notice.textContent = 'Welcome back! You are now logged in.';
+    }
+
+    notice.classList.add('show');
+  } catch (error) {
+    notice.textContent = error.message || 'Something went wrong. Please try again.';
+    notice.classList.add('show');
+  } finally {
+    button.disabled = false;
+    button.textContent = mode === 'login' ? 'Log in' : 'Create account';
+  }
+}
+
+window.openModal = openModal;
+window.closeModal = closeModal;
+window.accountSubmit = accountSubmit;
 </script>
-</body></html>
+</body>
+</html>
