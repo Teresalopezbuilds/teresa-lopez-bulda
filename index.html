@@ -233,13 +233,7 @@ const supabaseClient = window.supabase.createClient(
 let mode = 'login';
 document.getElementById('year').textContent = new Date().getFullYear();
 
-async function checkExistingLogin() {
-  const { data } = await supabaseClient.auth.getSession();
-  if (data.session) {
-    window.location.replace('Account.html');
-  }
-}
-checkExistingLogin();
+
 
 function openModal(next) {
   mode = next;
