@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Account | Teresa Lopez Bulda</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f6f8;color:#182432}
+header{background:#10243a;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px}
+header strong{font-size:18px}
+main{max-width:750px;margin:65px auto;padding:0 20px}
+.card{background:white;padding:35px;border-radius:10px;box-shadow:0 8px 30px #10243a12}
+h1{color:#10243a;margin-top:0}
+.gold{color:#b28b4c}
+p{color:#667585;line-height:1.6}
+.info{background:#f4f6f8;padding:17px;border-radius:6px;margin:20px 0}
+button{background:#10243a;color:white;border:0;padding:13px 20px;border-radius:5px;font-weight:bold;cursor:pointer}
+button:hover{background:#1d4565}
+#status{margin-top:18px}
+</style>
+</head>
+<body>
+<header>
+<strong>TERESA LOPEZ BULDA</strong>
+<span>MY ACCOUNT</span>
+</header>
+
+<main>
+<div class="card">
+<div class="gold">CUSTOMER ACCOUNT</div>
+<h1>Welcome!</h1>
+<p>You are logged in to your Teresa Lopez Bulda customer account.</p>
+
+<div class="info">
+<strong>Full name</strong>
+<p id="customerName">Loading...</p>
+<strong>Email address</strong>
+<p id="customerEmail">Loading...</p>
+</div>
+
+<p>Thank you for connecting with us. Contact us anytime about building materials, project quotes, or real estate.</p>
+
+<p><a href="index.html#contact">Contact Teresa</a></p>
+
+<button id="logoutButton" onclick="logout()">Log out</button>
+<p id="status"></p>
+</div>
+</main>
+
+<script>
+const supabaseClient = window.supabase.createClient(
+  'https://hacgalrewhbfansmcfhz.supabase.co',
+  'sb_publishable__hlPhQdGyAqruR-hJgC79w_fjVHQmx5'
+);
+
+async function loadAccount() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error || !data.session) {
+    window.location.replace('index.html');
+    return;
+  }
+
+  const user = data.session.user;
+  document.getElementById('customerName').textContent =
+    user.user_metadata?.full_name || 'Customer';
+  document.getElementById('customerEmail').textContent = user.email || '';
+}
+
+async function logout() {
+  document.getElementById('logoutButton').disabled = true;
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    document.getElementById('status').textContent = error.message;
+    document.getElementById('logoutButton').disabled = false;
+    return;
+  }
+
+  window.location.replace('index.html');
+}
+
+loadAccount();
+</script>
+</body>
+</html>
