@@ -3,53 +3,57 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Account | Teresa Lopez Bulda</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f4f6f8;color:#182432}
-header{background:#10243a;color:white;padding:22px 6%;display:flex;justify-content:space-between;align-items:center;gap:15px}
-header strong{font-size:18px}
-main{max-width:750px;margin:65px auto;padding:0 20px}
-.card{background:white;padding:35px;border-radius:10px;box-shadow:0 8px 30px #10243a12}
-h1{color:#10243a;margin-top:0}
-.gold{color:#b28b4c}
-p{color:#667585;line-height:1.6}
-.info{background:#f4f6f8;padding:17px;border-radius:6px;margin:20px 0}
-button{background:#10243a;color:white;border:0;padding:13px 20px;border-radius:5px;font-weight:bold;cursor:pointer}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7f8;color:#182432}
+header{background:#10243a;color:white;padding:22px}
+.wrap{width:min(900px,92%);margin:auto}
+.brand{font-weight:bold;letter-spacing:1px}
+main{padding:60px 0}
+.card{background:white;padding:35px;border-radius:10px;box-shadow:0 10px 35px #10243a12}
+h1,h2{color:#10243a}
+.muted{color:#667585}
+.info{padding:15px;background:#f5f7f8;border-left:4px solid #c7a66a;margin:18px 0;border-radius:4px}
+button{background:#10243a;color:white;border:0;padding:13px 22px;border-radius:5px;font-weight:bold;cursor:pointer}
 button:hover{background:#1d4565}
-#status{margin-top:18px}
+.notice{color:#a12a2a;margin-top:15px}
 </style>
 </head>
 <body>
 <header>
-<strong>TERESA LOPEZ BULDA</strong>
-<span>MY ACCOUNT</span>
+<div class="wrap">
+<div class="brand">TERESA LOPEZ BULDA · MY ACCOUNT</div>
+</div>
 </header>
 
-<main>
+<main class="wrap">
 <div class="card">
-<div class="gold">CUSTOMER ACCOUNT</div>
-<h1>Welcome!</h1>
-<p>You are logged in to your Teresa Lopez Bulda customer account.</p>
+<p class="muted">CUSTOMER ACCOUNT</p>
+<h1>Welcome to your account</h1>
+<p class="muted">You are successfully logged in.</p>
 
 <div class="info">
 <strong>Full name</strong>
-<p id="customerName">Loading...</p>
-<strong>Email address</strong>
-<p id="customerEmail">Loading...</p>
+<div id="customerName">Loading...</div>
 </div>
 
-<p>Thank you for connecting with us. Contact us anytime about building materials, project quotes, or real estate.</p>
+<div class="info">
+<strong>Email address</strong>
+<div id="customerEmail">Loading...</div>
+</div>
 
-<p><a href="index.html#contact">Contact Teresa</a></p>
+<h2>Your account</h2>
+<p class="muted">Your account is ready. You can use this page to access your customer account. Contact Teresa for building material inquiries, project questions, and real estate assistance.</p>
 
+<p><a href="index.html">← Return to website</a></p>
 <button id="logoutButton" onclick="logout()">Log out</button>
-<p id="status"></p>
+<div class="notice" id="accountMessage"></div>
 </div>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const supabaseClient = window.supabase.createClient(
   'https://hacgalrewhbfansmcfhz.supabase.co',
@@ -57,26 +61,31 @@ const supabaseClient = window.supabase.createClient(
 );
 
 async function loadAccount() {
-  const { data, error } = await supabaseClient.auth.getSession();
+  const { data, error } = await supabaseClient.auth.getUser();
 
-  if (error || !data.session) {
+  if (error || !data.user) {
     window.location.replace('index.html');
     return;
   }
 
-  const user = data.session.user;
-  document.getElementById('customerName').textContent =
-    user.user_metadata?.full_name || 'Customer';
+  const user = data.user;
+  const fullName = user.user_metadata?.full_name || 'Customer';
+
+  document.getElementById('customerName').textContent = fullName;
   document.getElementById('customerEmail').textContent = user.email || '';
 }
 
 async function logout() {
-  document.getElementById('logoutButton').disabled = true;
+  const button = document.getElementById('logoutButton');
+  button.disabled = true;
+  button.textContent = 'Logging out...';
+
   const { error } = await supabaseClient.auth.signOut();
 
   if (error) {
-    document.getElementById('status').textContent = error.message;
-    document.getElementById('logoutButton').disabled = false;
+    document.getElementById('accountMessage').textContent = error.message;
+    button.disabled = false;
+    button.textContent = 'Log out';
     return;
   }
 
