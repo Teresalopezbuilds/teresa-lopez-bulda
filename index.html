@@ -32,8 +32,45 @@ section{padding:86px 0}.section-head{max-width:690px;margin-bottom:38px}.section
 </div></div></section>
 <section class="about" id="about"><div class="wrap about-grid"><div class="about-photo" role="img" aria-label="Modern architecture"></div><div><div class="eyebrow">About the business</div><h2>Clear communication. Practical solutions.</h2><p>Teresa Lopez Bulda works across custom building materials and real estate, helping clients move from an idea to a clearer next step. Every project starts by understanding your needs, timeline, and priorities.</p><p>Use this website to explore the areas of service and send an inquiry. More business details can be added as you finalize your profile.</p><div class="points"><div class="point">Project-focused support</div><div class="point">Tailored material options</div><div class="point">Property conversations</div><div class="point">Responsive communication</div></div></div></div></section>
 <section class="cta"><div class="wrap"><div class="eyebrow">Have a project in mind?</div><h2>Let's talk about what's next.</h2><p>Tell us what you're building, what kind of materials you need, or what you're looking for in real estate.</p><a class="btn gold" href="#contact">Start a conversation</a></div></section>
-<section class="contact" id="contact"><div class="wrap contact-grid"><div><div class="eyebrow">Contact</div><h2>Tell us what you have in mind.</h2><p>Send a short message about your project or property interests. Add your preferred contact details and Teresa can follow up.</p><p><strong>Teresa Lopez Bulda</strong><br>Custom Building Materials & Real Estate<br><a href="tel:+17793867437">(779) 386-7437</a><br><a href="mailto:teresalopezbuilds@proton.me">teresalopezbuilds@proton.me</a><br>Illinois, USA</p></div><form onsubmit="event.preventDefault();document.getElementById('contactNotice').classList.add('show');this.reset()"><div class="field"><label for="cname">Your name</label><input id="cname" required placeholder="Name"></div><div class="field"><label for="cemail">Email address</label><input id="cemail" type="email" required placeholder="you@example.com"></div><div class="field"><label for="topic">How can we help?</label><textarea id="topic" required placeholder="Tell us about your building material needs or real estate interests..."></textarea></div><button class="btn primary" type="submit">Send inquiry</button><div class="notice" id="contactNotice">Thanks! This demo form is ready for a contact-form service to be connected before launch.</div></form></div></section>
-</main>
+
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="eyebrow">Contact</div>
+      <h2>Tell us what you have in mind.</h2>
+      <p>Send a short message about your project or property interests. Add your preferred contact details and Teresa can follow up.</p>
+      <p>
+        <strong>Teresa Lopez Bulda</strong><br>
+        Custom Building Materials & Real Estate<br>
+        <a href="tel:+17793867437">(779) 386-7437</a><br>
+        <a href="mailto:teresalopezbuilds@proton.me">teresalopezbuilds@proton.me</a><br>
+        Illinois, USA
+      </p>
+    </div>
+
+    <form action="https://formspree.io/f/xjyrzdqq" method="POST">
+      <div class="field">
+        <label for="cname">Your name</label>
+        <input id="cname" name="name" required placeholder="Name">
+      </div>
+
+      <div class="field">
+        <label for="cemail">Email address</label>
+        <input id="cemail" name="email" type="email" required placeholder="you@example.com">
+      </div>
+
+      <div class="field">
+        <label for="topic">How can we help?</label>
+        <textarea id="topic" name="message" required placeholder="Tell us about your building material needs or real estate interests..."></textarea>
+      </div>
+
+      <input type="hidden" name="_subject" value="New Website Inquiry">
+
+      <button class="btn primary" type="submit">Send inquiry</button>
+    </form>
+  </div>
+</section>
+
 <footer><div class="wrap foot"><div>© <span id="year"></span> Teresa Lopez Bulda. All rights reserved.</div><div>Illinois, USA · <a href="tel:+17793867437">(779) 386-7437</a> · <a href="mailto:teresalopezbuilds@proton.me">Email Teresa</a></div></div></footer>
 <div class="modal-backdrop" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()" aria-label="Close">×</button><h2 id="modalTitle">Welcome back</h2><p id="modalSub">Log in to your account.</p><form id="accountForm" onsubmit="accountSubmit(event)"><div class="field" id="nameField" style="display:none"><label for="accountName">Full name</label><input id="accountName" autocomplete="name" placeholder="Your name"></div><div class="field"><label for="accountEmail">Email address</label><input id="accountEmail" type="email" required autocomplete="email" placeholder="you@example.com"></div><div class="field"><label for="accountPassword">Password</label><input id="accountPassword" type="password" required minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></div><button class="btn primary" id="accountButton" type="submit">Log in</button><div class="notice" id="accountNotice"></div></form><p class="form-note" style="margin-top:15px">Demo only: account details are stored in this browser and are not secure. Connect a real authentication service before collecting customer accounts.</p></div></div>
 <script>
